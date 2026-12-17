@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#264027"/>
+      <stop offset="100%" stop-color="#416B43"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="560" fill="url(#g)" rx="12"/>
+  <rect x="18" y="18" width="364" height="524" fill="none" stroke="#E5C687" stroke-width="2" rx="8" opacity="0.85"/>
+  <rect x="26" y="26" width="348" height="508" fill="none" stroke="#E5C687" stroke-width="0.75" rx="6" opacity="0.5"/>
+  <!-- Alpona corner motifs -->
+  <circle cx="200" cy="118" r="46" fill="none" stroke="#E5C687" stroke-width="1.5" opacity="0.65"/>
+  <circle cx="200" cy="118" r="34" fill="none" stroke="#E5C687" stroke-width="1" stroke-dasharray="4 4" opacity="0.75"/>
+  <path d="M200 84 L212 118 L200 152 L188 118 Z" fill="#E5C687" opacity="0.35"/>
+  <path d="M166 118 L200 106 L234 118 L200 130 Z" fill="#E5C687" opacity="0.35"/>
+  <circle cx="200" cy="118" r="7" fill="#E5C687"/>
+  <text x="200" y="210" text-anchor="middle" fill="#E5C687" font-family="'Noto Sans Bengali', sans-serif" font-size="14" letter-spacing="1.5">প্রবন্ধ • ১৮৭৫</text>
+  <text x="200" y="275" text-anchor="middle" fill="#F9F5EB" font-family="'Noto Serif Bengali', Georgia, serif" font-size="34" font-weight="700">কমলাকান্তের দপ্তর</text>
+  <text x="200" y="314" text-anchor="middle" fill="#E5C687" font-family="Georgia, serif" font-size="18" font-style="italic">Kamalakanter Daptar</text>
+  <line x1="110" y1="352" x2="290" y2="352" stroke="#E5C687" stroke-width="1.2" opacity="0.7"/>
+  <text x="200" y="405" text-anchor="middle" fill="#F9F5EB" font-family="'Noto Sans Bengali', sans-serif" font-size="18" opacity="0.95">বঙ্কিমচন্দ্র চট্টোপাধ্যায়</text>
+  <text x="200" y="492" text-anchor="middle" fill="#E5C687" font-family="'Noto Serif Bengali', serif" font-size="13" opacity="0.85">অক্ষরায়ন • Okkhorayon</text>
+</svg>
