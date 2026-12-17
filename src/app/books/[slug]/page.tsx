@@ -7,11 +7,19 @@ import {
   BookOpen,
   Calendar,
   CheckCircle2,
+  ChevronRight,
+  Clock,
   Download,
+  Eye,
+  FileText,
   Flag,
+  Globe,
   Heart,
   Layers,
+  ListOrdered,
   Lock,
+  MapPin,
+  Quote,
   ShieldCheck,
   Star,
   User,
@@ -20,6 +28,7 @@ import { useLibrary } from '@/context/LibraryContext';
 import { StarRating } from '@/components/StarRating';
 import { BookCard } from '@/components/BookCard';
 import { getLicenseLabel } from '@/lib/i18n';
+import { getBookPreview } from '@/lib/book-previews';
 
 function BookDetailsContent() {
   const params = useParams<{ slug: string }>();
@@ -30,6 +39,7 @@ function BookDetailsContent() {
     t,
     books,
     reviews,
+    loadingLibrary,
     user,
     openAuthModal,
     isFavourite,
@@ -52,6 +62,14 @@ function BookDetailsContent() {
         : [],
     [reviews, book]
   );
+
+  const ratingBreakdown = useMemo(() => {
+    const counts: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    for (const r of bookReviews) {
+      if (counts[r.rating] !== undefined) counts[r.rating] += 1;
+    }
+    return counts;
+  }, [bookReviews]);
 
   const existingUserReview = useMemo(
     () =>
@@ -90,6 +108,23 @@ function BookDetailsContent() {
   const [details, setDetails] = useState('');
   const [complaintSuccess, setComplaintSuccess] = useState(false);
 
+  if (loadingLibrary) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div className="h-5 w-64 rounded bg-[#EFE6D5] animate-pulse" />
+        <div className="rounded-3xl bg-white border border-[#C59B43]/30 p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="md:col-span-3 aspect-[5/7] rounded-2xl bg-[#EFE6D5] animate-pulse" />
+          <div className="md:col-span-9 space-y-4">
+            <div className="h-9 w-2/3 rounded bg-[#EFE6D5] animate-pulse" />
+            <div className="h-5 w-1/3 rounded bg-[#EFE6D5] animate-pulse" />
+            <div className="h-24 w-full rounded bg-[#EFE6D5] animate-pulse" />
+            <div className="h-28 w-full rounded bg-[#EFE6D5] animate-pulse" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!book) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center space-y-4">
@@ -107,6 +142,11 @@ function BookDetailsContent() {
   }
 
   const fav = isFavourite(book.id);
+  const preview = getBookPreview(book.slug);
+  const chapters = lang === 'bn' ? preview.chaptersBn : preview.chaptersEn;
+  const authorWorks =
+    lang === 'bn' ? book.author.notableWorksBn : book.author.notableWorksEn;
+  const authorBookCount = books.filter((b) => b.authorId === book.authorId).length;
 
   async function handleReviewSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -168,18 +208,54 @@ function BookDetailsContent() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+      {/* Breadcrumb Navigation */}
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center gap-1.5 text-xs text-[#525E55]"
+      >
+        <Link href="/" className="hover:text-[#1B4332] font-medium">
+          {t.nav.home}
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <Link href="/books" className="hover:text-[#1B4332] font-medium">
+          {t.nav.allBooks}
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <Link
+          href={`/books?category=${book.category.slug}`}
+          className="hover:text-[#1B4332] font-medium"
+        >
+          {lang === 'bn' ? book.category.nameBn : book.category.nameEn}
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <span className="font-semibold text-[#1B4332]">
+          {lang === 'bn' ? book.titleBn : book.titleEn}
+        </span>
+      </nav>
+
       {/* Main Book Overview Card */}
       <div className="rounded-3xl border border-[#C59B43]/35 bg-white p-6 sm:p-10 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          {/* Cover */}
-          <div className="md:col-span-4 lg:col-span-3">
+          {/* Cover + Quick Stats */}
+          <div className="md:col-span-4 lg:col-span-3 space-y-3">
             <div className="overflow-hidden rounded-2xl border border-[#C59B43]/40 shadow-xl">
               <img
                 src={book.coverUrl}
                 alt={book.titleBn}
                 className="w-full aspect-[5/7] object-cover"
               />
+            </div>
+
+            <div className="rounded-2xl bg-[#FAF6EE] border border-[#E5DEC9] p-3.5 flex items-center justify-between text-xs text-[#3C4A40]">
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <Eye className="w-3.5 h-3.5 text-[#1B4332]" />
+                {book.viewsCount.toLocaleString()} {lang === 'bn' ? 'পাঠক' : 'views'}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <Clock className="w-3.5 h-3.5 text-[#7C1D26]" />~{preview.readingTimeMin}{' '}
+                {lang === 'bn' ? 'মিনিট' : 'min'}
+              </span>
             </div>
           </div>
 
@@ -196,9 +272,14 @@ function BookDetailsContent() {
               <span className="rounded-full bg-[#1B4332] px-3 py-1 text-xs font-bold uppercase text-[#E5C687]">
                 {book.fileFormat}
               </span>
+              {book.isRecommended && (
+                <span className="rounded-full bg-[#7C1D26]/10 px-3 py-1 text-xs font-semibold text-[#7C1D26]">
+                  {lang === 'bn' ? 'সুপারিশকৃত সংস্করণ' : 'Recommended Edition'}
+                </span>
+              )}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <div className="flex flex-wrap items-baseline gap-3">
                 <h1 className="font-bengali-serif text-3xl sm:text-4xl font-bold text-[#1B4332]">
                   {book.titleBn}
@@ -214,47 +295,84 @@ function BookDetailsContent() {
             </div>
 
             {/* Author */}
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               <User className="w-4 h-4 text-[#7C1D26]" />
               <span className="text-[#525E55]">{t.book.author}:</span>
               <Link
                 href={`/authors?selected=${book.author.slug}`}
                 className="font-semibold text-[#7C1D26] hover:underline"
               >
-                {lang === 'bn' ? book.author.nameBn : book.author.nameEn}
+                {book.author.nameBn} ({book.author.nameEn})
               </Link>
             </div>
 
-            {/* Description */}
-            <div className="space-y-1.5">
+            {/* Bilingual Synopsis */}
+            <div className="space-y-2">
               <h2 className="text-xs font-bold uppercase tracking-wider text-[#1B4332]">
                 {t.book.description}
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-[#2B372E]">
+              <p className="text-sm sm:text-base leading-relaxed text-[#1C241E]">
                 {lang === 'bn' ? book.descriptionBn : book.descriptionEn}
+              </p>
+              <p className="text-xs sm:text-sm leading-relaxed text-[#525E55] italic border-l-2 border-[#C59B43]/60 pl-3">
+                {lang === 'bn' ? book.descriptionEn : book.descriptionBn}
               </p>
             </div>
 
-            {/* Metadata Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl bg-[#FAF6EE] p-4 border border-[#E5DEC9] text-xs">
+            {/* Detailed Book Specifications Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 rounded-2xl bg-[#FAF6EE] p-4 sm:p-5 border border-[#E5DEC9] text-xs">
               <div>
-                <span className="text-[#647067] block">{t.book.publication}</span>
+                <span className="text-[#647067] block mb-0.5">{t.book.publication}</span>
                 <span className="font-semibold text-[#1B4332]">
                   {lang === 'bn' ? book.publicationInfoBn : book.publicationInfoEn}
                 </span>
               </div>
               <div>
-                <span className="text-[#647067] block">{t.book.year} & {t.book.pages}</span>
+                <span className="text-[#647067] block mb-0.5">
+                  {t.book.year} & {t.book.pages}
+                </span>
                 <span className="font-semibold text-[#1B4332] inline-flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5" />
-                  {book.publishYear ?? '—'} • {book.pageCount} {lang === 'bn' ? 'পৃষ্ঠা' : 'pages'}
+                  {book.publishYear ?? '—'} • {book.pageCount}{' '}
+                  {lang === 'bn' ? 'পৃষ্ঠা' : 'pages'}
                 </span>
               </div>
               <div>
-                <span className="text-[#647067] block">{t.book.license}</span>
+                <span className="text-[#647067] block mb-0.5">
+                  {lang === 'bn' ? 'ভাষা ও ফরম্যাট' : 'Language & Format'}
+                </span>
+                <span className="font-semibold text-[#1B4332] inline-flex items-center gap-1">
+                  <Globe className="w-3.5 h-3.5" />
+                  {lang === 'bn' ? preview.languageLabelBn : preview.languageLabelEn} (
+                  {book.fileFormat.toUpperCase()})
+                </span>
+              </div>
+              <div>
+                <span className="text-[#647067] block mb-0.5">{t.book.license}</span>
                 <span className="font-semibold text-[#1B4332] inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#1B4332]" />
                   {getLicenseLabel(book.licenseType, lang)}
+                </span>
+              </div>
+              <div>
+                <span className="text-[#647067] block mb-0.5">
+                  {lang === 'bn' ? 'স্বত্বাধিকারী' : 'Copyright Holder'}
+                </span>
+                <span className="font-semibold text-[#1B4332]">{book.copyrightHolder}</span>
+              </div>
+              <div>
+                <span className="text-[#647067] block mb-0.5">
+                  {lang === 'bn' ? 'অনুমতি নোট' : 'Permissions'}
+                </span>
+                <span className="font-medium text-[#3C4A40]">
+                  {book.copyrightNotes ||
+                    (book.canDownload
+                      ? lang === 'bn'
+                        ? 'অনলাইন পাঠ ও ডাউনলোড অনুমোদিত'
+                        : 'Permitted for online reading & download'
+                      : lang === 'bn'
+                      ? 'শুধুমাত্র অনলাইনে পাঠযোগ্য'
+                      : 'Permitted for online reading only')}
                 </span>
               </div>
             </div>
@@ -377,10 +495,176 @@ function BookDetailsContent() {
         </div>
       </div>
 
+      {/* TABLE OF CONTENTS + SAMPLE LITERARY EXCERPT */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Chapters / Contents */}
+        <div className="lg:col-span-5 rounded-3xl border border-[#C59B43]/35 bg-white p-6 space-y-4">
+          <h2 className="font-literary text-xl font-bold text-[#1B4332] flex items-center gap-2">
+            <ListOrdered className="w-5 h-5 text-[#7C1D26]" />
+            <span>{lang === 'bn' ? 'সূচিপত্র ও অধ্যায়সমূহ' : 'Table of Contents'}</span>
+          </h2>
+          <ol className="space-y-2.5">
+            {chapters.map((ch, idx) => (
+              <li
+                key={ch}
+                className="flex items-center gap-3 rounded-xl bg-[#FAF6EE] px-3.5 py-2.5 text-sm border border-[#E5DEC9]"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1B4332] text-[11px] font-bold text-[#E5C687]">
+                  {idx + 1}
+                </span>
+                <span className="font-medium text-[#1C241E]">{ch}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Sample Excerpt */}
+        <div className="lg:col-span-7 rounded-3xl border border-[#C59B43]/35 bg-[#FAF6EE] p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-literary text-xl font-bold text-[#1B4332] flex items-center gap-2">
+                <FileText className="w-5 h-5 text-[#7C1D26]" />
+                <span>{lang === 'bn' ? 'বই থেকে নির্বাচিত অংশ' : 'Sample Reading Excerpt'}</span>
+              </h2>
+              <Quote className="w-6 h-6 text-[#C59B43]" />
+            </div>
+
+            <blockquote className="font-bengali-serif text-base sm:text-lg leading-loose text-[#1B4332] bg-white rounded-2xl p-5 border border-[#C59B43]/30">
+              {preview.excerptBn}
+            </blockquote>
+
+            <p className="text-sm italic leading-relaxed text-[#525E55]">
+              {preview.excerptEn}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span className="text-xs text-[#647067]">
+              {lang === 'bn'
+                ? 'সম্পূর্ণ বইটি জুম, বুকমার্ক ও রাতের মোডসহ পড়ুন।'
+                : 'Read the full edition with zoom, bookmarks, and Night Mode.'}
+            </span>
+            <Link
+              href={`/read/${book.slug}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#7C1D26] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#9E2A35] transition"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>{lang === 'bn' ? 'সম্পূর্ণ বই পড়ুন →' : 'Open Full Reader →'}</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* AUTHOR SPOTLIGHT */}
+      <section className="rounded-3xl border border-[#C59B43]/35 bg-white p-6 sm:p-8">
+        <div className="flex flex-col sm:flex-row items-start gap-6">
+          <img
+            src={book.author.photoUrl}
+            alt={book.author.nameBn}
+            className="w-24 h-24 rounded-2xl object-cover border-2 border-[#C59B43]/50 shrink-0"
+          />
+          <div className="flex-1 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C1D26]">
+                  {lang === 'bn' ? 'লেখক ও কবি পরিচিতি' : 'About the Author'}
+                </span>
+                <h2 className="font-bengali-serif text-2xl font-bold text-[#1B4332]">
+                  {book.author.nameBn}{' '}
+                  <span className="text-base font-normal text-[#525E55]">
+                    ({book.author.nameEn})
+                  </span>
+                </h2>
+              </div>
+              <Link
+                href={`/books?author=${book.author.slug}`}
+                className="rounded-xl border border-[#1B4332] px-4 py-2 text-xs font-semibold text-[#1B4332] hover:bg-[#1B4332] hover:text-white transition"
+              >
+                {t.authors.viewBooks} ({authorBookCount})
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap gap-4 text-xs text-[#525E55]">
+              <span>
+                {book.author.birthYear ?? ''}–
+                {book.author.deathYear ?? t.authors.present}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-[#1B4332]" />
+                {lang === 'bn' ? book.author.periodBn : book.author.periodEn}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-[#7C1D26]" />
+                {lang === 'bn' ? book.author.regionBn : book.author.regionEn}
+              </span>
+            </div>
+
+            <p className="text-sm text-[#2B372E] leading-relaxed">
+              {lang === 'bn' ? book.author.bioBn : book.author.bioEn}
+            </p>
+
+            {authorWorks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-xs font-semibold text-[#1B4332]">
+                  {t.authors.notableWorks}:
+                </span>
+                {authorWorks.map((w) => (
+                  <span
+                    key={w}
+                    className="rounded-lg bg-[#FAF6EE] border border-[#E5DEC9] px-2.5 py-0.5 text-xs text-[#3C4A40]"
+                  >
+                    {w}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* RATINGS & REVIEWS SECTION */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Submit / Edit Review Box */}
-        <div className="lg:col-span-5">
+        {/* Rating Breakdown + Submit / Edit Review Box */}
+        <div className="lg:col-span-5 space-y-5">
+          {/* Rating Summary Card */}
+          <div className="rounded-2xl border border-[#C59B43]/35 bg-white p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-3xl font-bold text-[#1B4332]">
+                  {book.averageRating > 0 ? book.averageRating.toFixed(1) : '0.0'}
+                  <span className="text-sm font-normal text-[#647067]"> / 5</span>
+                </p>
+                <p className="text-xs text-[#525E55]">
+                  {book.ratingsCount} {t.book.ratingsCount}
+                </p>
+              </div>
+              <StarRating rating={book.averageRating} size="md" />
+            </div>
+
+            <div className="space-y-1.5">
+              {[5, 4, 3, 2, 1].map((star) => {
+                const count = ratingBreakdown[star] || 0;
+                const pct =
+                  bookReviews.length > 0
+                    ? Math.round((count / bookReviews.length) * 100)
+                    : 0;
+                return (
+                  <div key={star} className="flex items-center gap-2 text-xs">
+                    <span className="w-6 font-semibold text-[#1B4332]">{star}★</span>
+                    <div className="flex-1 h-2 rounded-full bg-[#EFE6D5] overflow-hidden">
+                      <div
+                        className="h-full bg-[#C59B43]"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                    <span className="w-6 text-right text-[#647067]">{count}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Submit / Edit Review Form */}
           <div className="rounded-2xl border border-[#C59B43]/35 bg-white p-6 space-y-4">
             <h2 className="font-literary text-xl font-bold text-[#1B4332]">
               {existingUserReview ? t.book.editReview : t.book.submitReview}

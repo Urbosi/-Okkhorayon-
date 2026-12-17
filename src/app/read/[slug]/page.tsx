@@ -28,6 +28,7 @@ function OnlineReaderContent() {
     lang,
     t,
     books,
+    loadingLibrary,
     user,
     bookmarks,
     readingHistory,
@@ -282,6 +283,14 @@ function OnlineReaderContent() {
     document.addEventListener('fullscreenchange', onFsChange);
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
+
+  if (loadingLibrary) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-20 text-center text-sm text-[#525E55]">
+        {lang === 'bn' ? 'বই লোড হচ্ছে...' : 'Loading book...'}
+      </div>
+    );
+  }
 
   if (!book) {
     return (
