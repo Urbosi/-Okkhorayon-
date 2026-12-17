@@ -43,6 +43,14 @@ const COVERS = [
   { file: 'abarodh-basini.svg', titleBn: 'অবরোধ-বাসিনী', titleEn: 'Abarodh Basini', authorBn: 'বেগম রোকেয়া', tag: 'নন-ফিকশন • ১৯৩১', p: 2 },
   { file: 'kamalakanter-daptar.svg', titleBn: 'কমলাকান্তের দপ্তর', titleEn: 'Kamalakanter Daptar', authorBn: 'বঙ্কিমচন্দ্র চট্টোপাধ্যায়', tag: 'প্রবন্ধ • ১৮৭৫', p: 5 },
   { file: 'bangla-sahityer-path.svg', titleBn: 'বাংলা সাহিত্যের ইতিহাস', titleEn: 'History of Bengali Lit.', authorBn: 'অক্ষরায়ন পর্ষদ', tag: 'শিক্ষামূলক • ২০২৬', p: 0 },
+  { file: 'shesher-kobita.svg', titleBn: 'শেষের কবিতা', titleEn: 'Shesher Kobita', authorBn: 'রবীন্দ্রনাথ ঠাকুর', tag: 'রোমান্টিক উপন্যাস • ১৯২৯', p: 1 },
+  { file: 'srikanta.svg', titleBn: 'শ্রীকান্ত', titleEn: 'Srikanta', authorBn: 'শরৎচন্দ্র চট্টোপাধ্যায়', tag: 'উপন্যাস • ১৯১৭', p: 3 },
+  { file: 'padma-nadir-majhi.svg', titleBn: 'পদ্মা নদীর মাঝি', titleEn: 'Padma Nadir Majhi', authorBn: 'মানিক বন্দ্যোপাধ্যায়', tag: 'উপন্যাস • ১৯৩৬', p: 0 },
+  { file: 'nakshi-kanthar-math.svg', titleBn: 'নকশী কাঁথার মাঠ', titleEn: 'Nakshi Kanthar Math', authorBn: 'জসীমউদ্দীন', tag: 'কাহিনীকাব্য • ১৯২৯', p: 4 },
+  { file: 'chander-pahar.svg', titleBn: 'চাঁদের পাহাড়', titleEn: 'Chander Pahar', authorBn: 'বিভূতিভূষণ বন্দ্যোপাধ্যায়', tag: 'কল্পকাহিনী • ১৯৩৭', p: 5 },
+  { file: 'hajabarala.svg', titleBn: 'হযবরল', titleEn: 'HaJaBaRaLa', authorBn: 'সুকুমার রায়', tag: 'শিশু সাহিত্য • ১৯২১', p: 2 },
+  { file: 'barnaparichay.svg', titleBn: 'বর্ণপরিচয়', titleEn: 'Barnaparichay', authorBn: 'ঈশ্বরচন্দ্র বিদ্যাসাগর', tag: 'শিক্ষামূলক • ১৮৫৫', p: 0 },
+  { file: 'raktakarabi.svg', titleBn: 'রক্তকরবী', titleEn: 'Raktakarabi', authorBn: 'রবীন্দ্রনাথ ঠাকুর', tag: 'মঞ্চনাট্য • ১৯২৬', p: 1 },
 ];
 
 function esc(s) {
@@ -94,6 +102,10 @@ const AUTHORS = [
   { file: 'mir-mosharraf.svg', nameBn: 'মীর মশাররফ হোসেন', initials: 'MM', years: '1847–1912', bg: '#4A2C2A' },
   { file: 'dinabandhu-mitra.svg', nameBn: 'দীনবন্ধু মিত্র', initials: 'DM', years: '1830–1873', bg: '#384B42' },
   { file: 'okkhorayon-board.svg', nameBn: 'অক্ষরায়ন পর্ষদ', initials: 'অ', years: '2024–', bg: '#1B4332' },
+  { file: 'manik-bandyopadhyay.svg', nameBn: 'মানিক বন্দ্যোপাধ্যায়', initials: 'MB', years: '1908–1956', bg: '#1F3A3D' },
+  { file: 'jasimuddin.svg', nameBn: 'জসীমউদ্দীন', initials: 'JM', years: '1903–1976', bg: '#264027' },
+  { file: 'vidyasagar.svg', nameBn: 'ঈশ্বরচন্দ্র বিদ্যাসাগর', initials: 'IV', years: '1820–1891', bg: '#5C2018' },
+  { file: 'tarasankar.svg', nameBn: 'তারাশঙ্কর বন্দ্যোপাধ্যায়', initials: 'TB', years: '1898–1971', bg: '#4A2C2A' },
 ];
 
 for (const a of AUTHORS) {
@@ -553,6 +565,222 @@ const BOOK_CONTENT = {
       },
     ],
   },
+  'shesher-kobita': {
+    titleBn: 'শেষের কবিতা',
+    titleEn: 'Shesher Kobita',
+    authorBn: 'রবীন্দ্রনাথ ঠাকুর',
+    pages: [
+      {
+        heading: 'অমিত রায়ের পরিচয়',
+        bn: 'অমিত রায় ব্যারিস্টার, অক্সফোর্ডের প্রখর মেধাবী ছাত্র—যিনি শব্দের ঝংকার, স্টাইল ও নতুনত্বের সন্ধানে সর্বদা উন্মুখ।',
+        en: 'Amit Ray, a witty Oxford-educated barrister, lived in restless pursuit of originality in thought and expression.',
+      },
+      {
+        heading: 'শিলং পাহাড়ে দেখা',
+        bn: 'কুয়াশাচ্ছন্ন শিলংয়ের পাহাড়ি পথে এক মোটর-দুর্ঘটনার সূত্র ধরে অমিতের দেখা হয় শান্ত, মিতভাষী ও দৃঢ়চেতা লাবণ্যের সাথে।',
+        en: 'On a misty mountain bend in Shillong, a sudden encounter brings Amit face to face with poised, reflective Labanya.',
+      },
+      {
+        heading: 'বন্যা ও কেতকী',
+        bn: 'ভালোবাসা ও বাস্তবতার সূক্ষ্ম টানাপোড়েনে দুই হৃদয় আবিষ্কার করে প্রেমের গভীরতর ও মুক্ত অর্থ।',
+        en: 'Between romantic idealism and everyday reality, both discover a deeper, freer understanding of love.',
+      },
+      {
+        heading: 'শেষের কবিতা',
+        bn: '“কালের যাত্রার ধ্বনি শুনিতে কি পাও? তারি রথ নিত্যই উধাও— জাগাইছে অন্তরীক্ষে হৃদয়স্পন্দন...”',
+        en: '"Do you hear the footsteps of passing time? Its chariot races eternally across the skies of memory..."',
+      },
+    ],
+  },
+  srikanta: {
+    titleBn: 'শ্রীকান্ত',
+    titleEn: 'Srikanta',
+    authorBn: 'শরৎচন্দ্র চট্টোপাধ্যায়',
+    pages: [
+      {
+        heading: 'প্রথম পর্ব — ইন্দ্রনাথের সাথে',
+        bn: 'আমার ভবঘুরে জীবনের সেই প্রথম পর্বে ইন্দ্রনাথের মতো সাহসী ও উদার বন্ধু আর দ্বিতীয়টি পাই নাই। বর্ষার রাতে ডিঙি বেয়ে নদী পার হওয়ার সেই রোমাঞ্চ আজও অম্লান।',
+        en: 'In that opening chapter of my wandering life, I never met another friend as fearless and generous as Indranath.',
+      },
+      {
+        heading: 'রাজলক্ষ্মী ও পিয়ারী বাইজি',
+        bn: 'বহু বছর পর শৈশবের খেলার সাথী রাজলক্ষ্মীর সাথে দেখা হয় এক ভিন্ন পরিবেশে—তবু স্নেহ ও শ্রদ্ধার অটুট বন্ধন অক্ষুণ্ণ থাকে।',
+        en: 'Years later, childhood companion Rajlakshmi re-enters Srikanta’s life, carrying quiet devotion beneath hardship.',
+      },
+      {
+        heading: 'বার্মার পথে',
+        bn: 'জাহাজে করে রেঙ্গুন যাত্রা, অচেনা মানুষের সংস্পর্শ ও অভয়ার ত্যাগের গল্পে শ্রীকান্ত হয়ে ওঠে জীবনের মহাকাব্য।',
+        en: 'Sailing toward Rangoon, encounters with strangers and Abhaya’s courage deepen Srikanta’s chronicle of empathy.',
+      },
+      {
+        heading: 'জীবনের দর্শন',
+        bn: 'মানুষের দুর্বলতা ও মহত্ত্বকে সমান মমতায় দেখার শিক্ষাই শরৎচন্দ্রের শ্রীকান্তের মূল প্রাণ।',
+        en: 'Compassionate understanding of human frailty and grace remains the enduring soul of Srikanta.',
+      },
+    ],
+  },
+  'padma-nadir-majhi': {
+    titleBn: 'পদ্মা নদীর মাঝি',
+    titleEn: 'Padma Nadir Majhi',
+    authorBn: 'মানিক বন্দ্যোপাধ্যায়',
+    pages: [
+      {
+        heading: 'কেতুপুর ও বর্ষার পদ্মা',
+        bn: 'পদ্মার বুকে ইলিশ ধরার মরশুম শুরু হইয়াছে। কেতুপুরের জেলেপল্লীতে সারারাত কুপি জ্বলে, জালের শব্দ ও মাঝিদের হাঁক শোনা যায়।',
+        en: 'The hilsa season had begun upon the Padma; across the fishermen’s quarters of Ketupur, oil lamps flickered through the night.',
+      },
+      {
+        heading: 'কুবের ও কপিলা',
+        bn: 'দারিদ্র্য, নদীর ভাঙন ও সংসারের চাপে কুবেরের জীবনে কপিলা আসে এক অদম্য প্রাণচাঞ্চল্যের মতো।',
+        en: 'Amidst poverty and shifting riverbanks, Kapila brings restless vitality into Kuber’s weary life.',
+      },
+      {
+        heading: 'হোসেন মিয়ার ময়নাদ্বীপ',
+        bn: 'দূর সমুদ্রের বুকে রহস্যময় ময়নাদ্বীপে নতুন বসতি গড়ার স্বপ্ন নিয়ে হোসেন মিয়া মানুষকে আহ্বান জানায়।',
+        en: 'On distant Moynadwip in the bay, enigmatic Hossain Mia builds a strange new settlement of hope and survival.',
+      },
+      {
+        heading: 'ঝড়ের রাত ও যাত্রা',
+        bn: 'চিরচেনা কেতুপুর ছাড়িয়া কুবের পাড়ি জমায় অজানা ময়নাদ্বীপের উদ্দেশ্যে—বাস্তববাদের এক অবিস্মরণীয় সমাপ্তি।',
+        en: 'Leaving Ketupur behind, Kuber sails into the unknown waters toward Moynadwip.',
+      },
+    ],
+  },
+  'nakshi-kanthar-math': {
+    titleBn: 'নকশী কাঁথার মাঠ',
+    titleEn: 'Nakshi Kanthar Math',
+    authorBn: 'জসীমউদ্দীন',
+    pages: [
+      {
+        heading: 'রুপাই ও সাজুর গ্রাম',
+        bn: 'এই গাঁয়ের এক চাষার ছেলে লম্বা মাথার চুল, কালো মুখেই কালো ভ্রমর, কিসের রঙিন ফুল!',
+        en: 'In this village lived a farmer’s son with dark hair and eyes bright as wild blossoms across the green fields.',
+      },
+      {
+        heading: 'বাঁশের বাঁশি ও মিলন',
+        bn: 'লাউ-খেতের আড়ালে আর মেঠো পথে রুপাইয়ের বাঁশির সুরে সাজুর হৃদয় বাঁধা পড়ে।',
+        en: 'Across sunlit fields and bamboo groves, the melody of Rupai’s flute binds Saju’s heart in quiet devotion.',
+      },
+      {
+        heading: 'কলহ ও বিচ্ছেদ',
+        bn: 'দুই গ্রামের দাঙ্গার পর রুপাই নিরুদ্দেশ হয়ে যায়, আর সাজু একাকী প্রতীক্ষায় দিন গোনে।',
+        en: 'After a bitter village feud forces Rupai to flee, Saju waits endlessly in silent sorrow.',
+      },
+      {
+        heading: 'নকশী কাঁথায় আঁকা শোক',
+        bn: 'সুই-সুতার প্রতিটি ফোঁড়ে সাজু গেঁথে তোলে তাদের ভালোবাসা ও বেদনার চিরন্তন কাহিনী।',
+        en: 'Stitch by stitch on an embroidered quilt, Saju preserves the eternal story of their love and grief.',
+      },
+    ],
+  },
+  'chander-pahar': {
+    titleBn: 'চাঁদের পাহাড়',
+    titleEn: 'Chander Pahar',
+    authorBn: 'বিভূতিভূষণ বন্দ্যোপাধ্যায়',
+    pages: [
+      {
+        heading: 'অজানা আফ্রিকার ডাক',
+        bn: 'বাংলার ছোট্ট গ্রাম থেকে শঙ্কর পাড়ি জমায় পূর্ব আফ্রিকার উগান্ডা রেলপথের নির্জন স্টেশনে—সামনে অপেক্ষা করে অজানা রোমাঞ্চ।',
+        en: 'Leaving rural Bengal, young Shankar travels to a remote railway outpost in East Africa, drawn by the call of the unknown.',
+      },
+      {
+        heading: 'আলভারেজের সাথে যাত্রা',
+        bn: 'অভিজ্ঞ পর্তুগিজ অভিযাত্রী ডিয়েগো আলভারেজের সাথে শঙ্কর বেরিয়ে পড়ে রিখটার্সভেল্ড পর্বতের দুর্গম অভিযানে।',
+        en: 'Alongside veteran explorer Diego Alvarez, Shankar sets out toward the untamed Richtersveld mountains.',
+      },
+      {
+        heading: 'বুনিপের গহ্বর',
+        bn: 'ভয়ংকর কালো মাম্বা, সিংহ ও কিংবদন্তির বুনিপের মুখোমুখি হয়েও শঙ্কর হার মানেনি।',
+        en: 'Confronting black mambas, lions, and the legendary Bunyip, Shankar refuses to surrender to fear.',
+      },
+      {
+        heading: 'রিখটার্সভেল্ডের হীরা',
+        bn: 'আগ্নেয়গিরির জ্বালামুখের প্রান্তে অপরূপ হীরার সন্ধান পেয়েও মানুষের সাহস ও বন্ধুত্বই হয়ে ওঠে শ্রেষ্ঠ সম্পদ।',
+        en: 'At the crater’s edge, courage and friendship prove far greater than any treasure of diamonds.',
+      },
+    ],
+  },
+  hajabarala: {
+    titleBn: 'হযবরল',
+    titleEn: 'HaJaBaRaLa',
+    authorBn: 'সুকুমার রায়',
+    pages: [
+      {
+        heading: 'রুমাল থেকে বিড়াল',
+        bn: 'গরমের দিনে গাছতলায় ঘুমিয়ে পড়তেই রুমালটা হঠাৎ ম্যাও করে লাল-সাদা বিড়াল হয়ে গেল!',
+        en: 'Resting beneath a tree on a warm afternoon, the narrator’s handkerchief suddenly meowed and turned into a cat!',
+      },
+      {
+        heading: 'শ্রীকাক্কেশ্বর কুচকুচে',
+        bn: 'শ্রীকাক্কেশ্বর কুচকুচে, ৪১ নং গেছোবাজার, কাগেয়াপটি—হিসেবে কোনো ভুল নাই, সাত দুগুনে চোদ্দো!',
+        en: 'Sri Kakkeshwar Kuchkuche, 41 Gechhobazar—zero mistakes in arithmetic, twice seven is strictly fourteen!',
+      },
+      {
+        heading: 'হিজিবিজবিজের গল্প',
+        bn: 'উদো আর বুদো, ব্যাকরণ শিং আর হিজিবিজবিজের অদ্ভুত সব যুক্তিতে পাঠক হাসতে হাসতে লুটোপুটি খায়।',
+        en: 'Udo, Budo, Byakaran Sing, and Hijibijbij spin delightfully topsy-turvy logic at every turn.',
+      },
+      {
+        heading: 'আদালতের বিচার',
+        bn: 'সুকুমার রায়ের অসামান্য কল্পনায় শিশু-কিশোর ও বড় সবার জন্য চিরন্তন আনন্দের খোরাক।',
+        en: 'Sukumar Ray’s timeless masterpiece of playful absurdity for readers young and old.',
+      },
+    ],
+  },
+  barnaparichay: {
+    titleBn: 'বর্ণপরিচয়',
+    titleEn: 'Barnaparichay',
+    authorBn: 'ঈশ্বরচন্দ্র বিদ্যাসাগর',
+    pages: [
+      {
+        heading: 'স্বরবর্ণ পরিচিতি',
+        bn: 'অ, আ, ই, ঈ, উ, ঊ, ঋ, এ, ঐ, ও, ঔ—সুস্পষ্ট উচ্চারণ ও শৃঙ্খলার সাথে বাংলা স্বরবর্ণ শিক্ষার প্রথম ধাপ।',
+        en: 'Foundational introduction to the Bengali vowels with clarity, rhythm, and systematic structure.',
+      },
+      {
+        heading: 'ব্যঞ্জনবর্ণ পরিচিতি',
+        bn: 'ক, খ, গ, ঘ, ঙ থেকে চন্দ্রবিন্দু পর্যন্ত বাংলা ব্যঞ্জনবর্ণের সুবিন্যস্ত পাঠ।',
+        en: 'Structured guide through the Bengali consonants from Ka to Chandrabindu.',
+      },
+      {
+        heading: 'সংযুক্ত বর্ণ ও বানান',
+        bn: 'যুক্তাক্ষর গঠন ও নির্ভুল বাংলা বানান আয়ত্ত করার চিরায়ত পদ্ধতি।',
+        en: 'Classic methodology for mastering Bengali conjunct characters and accurate spelling.',
+      },
+      {
+        heading: 'নীতিপাঠ ও সুবচন',
+        bn: '“গোপাল বড় সুবোধ বালক। সে প্রতিদিন ভোরে ঘুম হইতে উঠিয়া হাত-মুখ ধুইয়া পাঠশালায় যায়।”',
+        en: '"Gopal is a gentle, diligent boy; every morning he wakes early, washes, and sets off gladly to school."',
+      },
+    ],
+  },
+  raktakarabi: {
+    titleBn: 'রক্তকরবী',
+    titleEn: 'Raktakarabi',
+    authorBn: 'রবীন্দ্রনাথ ঠাকুর',
+    pages: [
+      {
+        heading: 'যক্ষপুরীর জাল',
+        bn: 'যক্ষপুরীতে রাজা ও সর্দারদের শাসনে মানুষ নয়, সংখ্যা আর সোনার পিণ্ডই হয়ে উঠেছে একমাত্র সত্য।',
+        en: 'Inside Yakshapuri, beneath the iron lattice, human beings are reduced to numbered laborers digging dead gold.',
+      },
+      {
+        heading: 'নন্দিনী ও বিশুপাগল',
+        bn: 'রক্তকরবীর মালা গলায় নন্দিনী আসে মুক্তির গান নিয়ে; বিশুপাগলের সুরে জাগে মানবিক প্রতিবাদ।',
+        en: 'Wearing garlands of red oleanders, Nandini brings song, tenderness, and quiet defiance.',
+      },
+      {
+        heading: 'রঞ্জনের অপেক্ষা',
+        bn: '“ওরে তোরা আমার হাতের রক্তকরবী দেখ—এই ফুল তো মাটির বুক থেকে প্রাণ নিয়ে ফুটেছে, সোনার খনি থেকে নয়!”',
+        en: '"Behold these red oleanders in my hand—they bloom from the living heart of the earth, not from dead gold!"',
+      },
+      {
+        heading: 'জাল ছিন্ন ও মুক্তি',
+        bn: 'শোষণের জাল ভেঙে রাজা নিজেই বেরিয়ে আসেন প্রকৃতি ও প্রাণের মুক্ত আলোর দিকে।',
+        en: 'Breaking the lattice at last, the King steps out toward living light and freedom.',
+      },
+    ],
+  },
 };
 
 function renderBookHtml(slug, data) {
@@ -710,7 +938,14 @@ async function generateEpub(slug, data) {
   fs.writeFileSync(path.join(BOOKS_DIR, `${slug}.epub`), buf);
 }
 
-const EPUB_SLUGS = new Set(['pather-panchali', 'agnibeena', 'galpaguchha', 'meghnad-badh']);
+const EPUB_SLUGS = new Set([
+  'pather-panchali',
+  'agnibeena',
+  'galpaguchha',
+  'meghnad-badh',
+  'shesher-kobita',
+  'chander-pahar',
+]);
 
 async function main() {
   for (const [slug, data] of Object.entries(BOOK_CONTENT)) {

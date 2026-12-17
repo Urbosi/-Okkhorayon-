@@ -94,7 +94,30 @@ export function readDb(): LibraryDatabase {
     return initial;
   }
   const raw = fs.readFileSync(DB_FILE, 'utf8');
-  return JSON.parse(raw) as LibraryDatabase;
+  const db = JSON.parse(raw) as LibraryDatabase & { seedVersion?: number };
+
+  if ((db.seedVersion ?? 1) < 2) {
+    const authorIds = new Set(db.authors.map((a) => a.id));
+    for (const author of SEED_AUTHORS) {
+      if (!authorIds.has(author.id)) db.authors.push(author);
+    }
+    const categoryIds = new Set(db.categories.map((c) => c.id));
+    for (const cat of SEED_CATEGORIES) {
+      if (!categoryIds.has(cat.id)) db.categories.push(cat);
+    }
+    const bookIds = new Set(db.books.map((b) => b.id));
+    for (const book of SEED_BOOKS) {
+      if (!bookIds.has(book.id)) db.books.push(book);
+    }
+    const reviewIds = new Set(db.reviews.map((r) => r.id));
+    for (const rev of SEED_REVIEWS) {
+      if (!reviewIds.has(rev.id)) db.reviews.push(rev);
+    }
+    db.seedVersion = 2;
+    writeDb(db);
+  }
+
+  return db;
 }
 
 export function writeDb(db: LibraryDatabase): void {

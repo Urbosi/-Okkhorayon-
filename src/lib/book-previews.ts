@@ -219,6 +219,94 @@ export const BOOK_PREVIEWS: Record<string, BookPreviewData> = {
     languageLabelBn: 'বাংলা ও ইংরেজি',
     languageLabelEn: 'Bengali & English',
   },
+  'shesher-kobita': {
+    chaptersBn: ['অমিত রায়ের পরিচয়', 'শিলং পাহাড়ে দেখা', 'বন্যা ও কেতকী', 'শেষের কবিতা'],
+    chaptersEn: ['Introducing Amit Ray', 'Encounter in Shillong', 'Labanya & Ketaki', 'The Farewell Poem'],
+    excerptBn:
+      '“কালের যাত্রার ধ্বনি শুনিতে কি পাও? তারি রথ নিত্যই উধাও— জাগাইছে অন্তরীক্ষে হৃদয়স্পন্দন...”',
+    excerptEn:
+      '"Do you hear the footsteps of passing time? Its chariot races eternally across the skies of memory..."',
+    readingTimeMin: 20,
+    languageLabelBn: 'বাংলা (গদ্য ও কবিতা)',
+    languageLabelEn: 'Bengali (Prose & Verse)',
+  },
+  srikanta: {
+    chaptersBn: ['প্রথম পর্ব — ইন্দ্রনাথের সাথে', 'রাজলক্ষ্মী ও পিয়ারী বাইজি', 'বার্মার পথে', 'জীবনের দর্শন'],
+    chaptersEn: ['Part I — With Indranath', 'Rajlakshmi & Piyari', 'Voyage to Burma', 'Reflections on Life'],
+    excerptBn:
+      '“আমার ভবঘুরে জীবনের সেই প্রথম পর্বে ইন্দ্রনাথের মতো সাহসী ও উদার বন্ধু আর দ্বিতীয়টি পাই নাই।”',
+    excerptEn:
+      '"In that opening chapter of my wandering life, I never met another friend as fearless and generous as Indranath."',
+    readingTimeMin: 25,
+    languageLabelBn: 'বাংলা',
+    languageLabelEn: 'Bengali',
+  },
+  'padma-nadir-majhi': {
+    chaptersBn: ['কেতুপুর ও বর্ষার পদ্মা', 'কুবের ও কপিলা', 'হোসেন মিয়ার ময়নাদ্বীপ', 'ঝড়ের রাত ও যাত্রা'],
+    chaptersEn: ['Ketupur & The Monsoon Padma', 'Kuber & Kapila', "Hossain Mia's Moynadwip", 'Stormy Night & Departure'],
+    excerptBn:
+      '“পদ্মার বুকে ইলিশ ধরার মরশুম শুরু হইয়াছে। কেতুপুরের জেলেপল্লীতে সারারাত কুপি জ্বলে, জালের শব্দ শোনা যায়।”',
+    excerptEn:
+      '"The hilsa season had begun upon the Padma; across the fishermen’s quarters of Ketupur, oil lamps flickered through the night."',
+    readingTimeMin: 22,
+    languageLabelBn: 'বাংলা',
+    languageLabelEn: 'Bengali',
+  },
+  'nakshi-kanthar-math': {
+    chaptersBn: ['রুপাই ও সাজুর গ্রাম', 'বাঁশের বাঁশি ও মিলন', 'কলহ ও বিচ্ছেদ', 'নকশী কাঁথায় আঁকা শোক'],
+    chaptersEn: ['Village of Rupai & Saju', 'The Bamboo Flute', 'Strife & Separation', 'Grief Stitched in the Quilt'],
+    excerptBn:
+      '“এই গাঁয়ের এক চাষার ছেলে লম্বা মাথার চুল, কালো মুখেই কালো ভ্রমর, কিসের রঙিন ফুল!”',
+    excerptEn:
+      '"In this village lived a farmer’s son with dark hair and eyes bright as wild blossoms across the green fields."',
+    readingTimeMin: 18,
+    languageLabelBn: 'বাংলা (কাহিনীকাব্য)',
+    languageLabelEn: 'Bengali Narrative Verse',
+  },
+  'chander-pahar': {
+    chaptersBn: ['অজানা আফ্রিকার ডাক', 'আলভারেজের সাথে যাত্রা', 'বুনিপের গহ্বর', 'রিখটার্সভেল্ডের হীরা'],
+    chaptersEn: ['Call of Africa', 'Journey with Alvarez', 'Cave of the Bunyip', 'Diamonds of Richtersveld'],
+    excerptBn:
+      '“আফ্রিকার বিস্তীর্ণ সাভানা আর নক্ষত্রখচিত আকাশের নিচে শঙ্কর বুঝিল—সাহসই মানুষের সবচেয়ে বড় সম্বল।”',
+    excerptEn:
+      '"Beneath Africa’s vast savanna and star-strewn sky, Shankar realized that courage is a traveler’s truest compass."',
+    readingTimeMin: 22,
+    languageLabelBn: 'বাংলা (অ্যাডভেঞ্চার)',
+    languageLabelEn: 'Bengali Adventure',
+  },
+  hajabarala: {
+    chaptersBn: ['রুমাল থেকে বিড়াল', 'শ্রীকাক্কেশ্বর কুচকুচে', 'হিজিবিজবিজের গল্প', 'আদালতের বিচার'],
+    chaptersEn: ['Handkerchief to Cat', 'Kakkeshwar the Crow', "Hijibijbij's Tales", 'The Whimsical Trial'],
+    excerptBn:
+      '“শ্রীকাক্কেশ্বর কুচকুচে, ৪১ নং গেছোবাজার, কাগেয়াপটি—হিসেবে কোনো ভুল নাই, সাত দুগুনে চোদ্দো!”',
+    excerptEn:
+      '"Sri Kakkeshwar Kuchkuche, 41 Gechhobazar—zero mistakes in arithmetic, twice seven is strictly fourteen!"',
+    readingTimeMin: 14,
+    languageLabelBn: 'বাংলা',
+    languageLabelEn: 'Bengali',
+  },
+  barnaparichay: {
+    chaptersBn: ['স্বরবর্ণ পরিচিতি', 'ব্যঞ্জনবর্ণ পরিচিতি', 'সংযুক্ত বর্ণ ও বানান', 'নীতিপাঠ ও সুবচন'],
+    chaptersEn: ['Vowels (Swarabarna)', 'Consonants (Byanjanbarna)', 'Compound Letters', 'Moral Reading Lessons'],
+    excerptBn:
+      '“গোপাল বড় সুবোধ বালক। সে প্রতিদিন ভোরে ঘুম হইতে উঠিয়া হাত-মুখ ধুইয়া পাঠশালায় যায়।”',
+    excerptEn:
+      '"Gopal is a gentle, diligent boy; every morning he wakes early, washes, and sets off gladly to school."',
+    readingTimeMin: 15,
+    languageLabelBn: 'ধ্রুপদী বাংলা পাঠ্য',
+    languageLabelEn: 'Classical Bengali Primer',
+  },
+  raktakarabi: {
+    chaptersBn: ['যক্ষপুরীর জাল', 'নন্দিনী ও বিশুপাগল', 'রঞ্জনের অপেক্ষা', 'জাল ছিন্ন ও মুক্তি'],
+    chaptersEn: ['The Network of Yakshapuri', 'Nandini & Bishu', 'Waiting for Ranjan', 'Breaking the Lattice'],
+    excerptBn:
+      '“ওরে তোরা আমার হাতের রক্তকরবী দেখ—এই ফুল তো মাটির বুক থেকে প্রাণ নিয়ে ফুটেছে, সোনার খনি থেকে নয়!”',
+    excerptEn:
+      '"Behold these red oleanders in my hand—they bloom from the living heart of the earth, not from your mines of dead gold!"',
+    readingTimeMin: 18,
+    languageLabelBn: 'বাংলা (প্রতীকী নাটক)',
+    languageLabelEn: 'Bengali Symbolic Drama',
+  },
 };
 
 export function getBookPreview(slug: string): BookPreviewData {
